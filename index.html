@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Монетарные финансовые учреждения ЕС (ECB MFI) — справочник ЕЦБ</title>
-<meta name="description" content="Справочник реестра монетарных финансовых учреждений ЕС по данным Европейского центрального банка. Поиск по RIAD_CODE, LEI, названию, стране, городу и адресу. Центральные банки S121, депозитные корпорации S122 и фонды денежного рынка S123. Данные обновляются автоматически.">
+<meta name="description" content="Справочник реестра монетарных финансовых учреждений ЕС по данным Европейского центрального банка. Поиск по RIAD_CODE, LEI, названию, городу и адресу. Категория S121, S122 или S123 и страна регистрации выбираются фильтрами. Данные обновляются автоматически.">
 <link rel="canonical" href="https://prog815.github.io/ecb-mfi-registry/">
 <meta property="og:title" content="Монетарные финансовые учреждения ЕС (ECB MFI) — справочник ЕЦБ">
-<meta property="og:description" content="Проверка учреждения в списке монетарных финансовых учреждений ЕЦБ. Поиск по RIAD_CODE, LEI, названию, стране и городу. Категории S121, S122, S123, головная организация группы и отчётность.">
+<meta property="og:description" content="Проверка учреждения в списке монетарных финансовых учреждений ЕЦБ. Поиск по RIAD_CODE, LEI, названию, городу и адресу. Категория и страна — через фильтры. Показывает головную организацию группы и отчётность.">
 <meta property="og:url" content="https://prog815.github.io/ecb-mfi-registry/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:image" content="https://prog815.github.io/banner.svg?v=1.0.1">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Монетарные финансовые учреждения ЕС (ECB MFI) — справочник ЕЦБ">
-<meta name="twitter:description" content="Список монетарных финансовых учреждений ЕЦБ: RIAD_CODE, LEI, название, страна, город, категория S121/S122/S123, головная организация и отчётность.">
+<meta name="twitter:description" content="Список монетарных финансовых учреждений ЕЦБ: RIAD_CODE, LEI, наименование, город, адрес, категория S121/S122/S123, головная организация и отчётность. Страна и категория — фильтрами.">
 <link rel="icon" type="image/svg+xml" href="https://prog815.github.io/favicon.svg?v=1.0.0">
 <meta name="theme-color" content="#eff6ff">
 <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
@@ -24,7 +24,7 @@
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "Реестр монетарных финансовых учреждений ЕЦБ (ECB MFI List)",
-  "description": "Интерактивный справочник списка монетарных финансовых учреждений ЕС по данным Европейского центрального банка. Поиск по RIAD_CODE, LEI, наименованию, стране, городу, адресу и категории. В карточке показываются статистическая категория S121, S122 или S123, страна регистрации, адресные поля, головная организация группы, LEI и категория отчётности. Справочник носит справочный характер и не заменяет официальные надзорные или лицензионные реестры.",
+  "description": "Интерактивный справочник списка монетарных финансовых учреждений ЕС по данным Европейского центрального банка. Поиск выполняется по RIAD_CODE, LEI, наименованию, городу, адресу, почтовому индексу, головной организации группы и отчётности. Категория учреждения S121, S122 или S123 и страна регистрации выбираются отдельными фильтрами и не участвуют в текстовом поиске. Справочник носит справочный характер и не заменяет официальные надзорные или лицензионные реестры.",
   "url": "https://prog815.github.io/ecb-mfi-registry/",
   "isPartOf": {
     "@type": "WebSite",
@@ -415,7 +415,7 @@
         <span>В закладки</span>
       </button>
     </div>
-    <p class="sub">Справочник списка монетарных финансовых учреждений ЕЦБ. Поиск по RIAD_CODE, LEI, названию, стране, городу и адресу. Показывает статистическую категорию S121, S122 или S123, головную организацию группы и отчётность.</p>
+    <p class="sub">Справочник списка монетарных финансовых учреждений ЕЦБ. Поиск по RIAD_CODE, LEI, названию, городу и адресу. Категорию и страну регистрации выбирайте фильтрами.</p>
     <span class="scenario">🏦 Статистический список ЕЦБ: S121 / S122 / S123</span>
   </header>
 
@@ -428,11 +428,11 @@
   <div class="search-container">
     <div class="searchbar">
       <input id="q" type="text" autocomplete="off" spellcheck="false"
-             placeholder="RIAD_CODE, LEI, название, страна, город или адрес..."
-             title="Точный поиск: RIAD_CODE — например DE05935; LEI — 20 символов; страна — ISO-2, например DE или FR; иначе — текстовый поиск по названию, адресу, категории и головной организации.">
+             placeholder="RIAD_CODE, LEI, название, город или адрес..."
+             title="Точный поиск: RIAD_CODE — например DE05935; LEI — 20 символов; иначе — текстовый поиск по названию, адресу, городу, индексу, головной организации и отчётности. Страна и категория не ищутся текстом — используйте фильтры.">
     </div>
     <div class="search-hint">
-      <b>Контакты в выгрузке ЕЦБ не публикуются.</b> Справочник показывает только поля официального списка: RIAD_CODE, LEI, наименование, страну, адрес, категорию, головную организацию и отчётность.
+      <b>Страна и категория — фильтрами.</b> Текстовый поиск не использует поля выпадающих списков. Для отбора по стране регистрации и статистической категории используйте селекторы ниже.
     </div>
 
     <div class="filters">
@@ -511,7 +511,7 @@
     <div class="disc">
       <p>🏦 <b>Что показывает список.</b> Справочник отражает статистическую популяцию монетарных финансовых учреждений ЕЦБ: центральные банки (S121), депозитные корпорации кроме центральных банков (S122) и фонды денежного рынка (S123). Наличие записи не является надзорным, лицензионным или кредитным заключением об организации.</p>
 
-      <p>🌍 <b>Страна и нераспознанные значения.</b> Основное поле страны содержит ISO-2 код, если он распознан. Исходное значение из выгрузки сохраняется отдельно. Если страна не распознана, запись остаётся в справочнике, но попадает в группу «Без страны» или «Не определено».</p>
+      <p>🎛 <b>Страна и категория — через фильтры.</b> Поля страны регистрации и статистической категории не участвуют в текстовом поиске, чтобы поиск не дублировал выпадающие списки. Если нужно отобрать учреждения по стране или категории, используйте соответствующие селекты.</p>
 
       <p>🧷 <b>Головная организация и отчётность.</b> Поля головной организации группы и отчётности приведены как есть из выгрузки ЕЦБ. Они описывают статистические связи и режим отчётности, а не оценку группы, надёжности или структуры собственности.</p>
 
@@ -634,49 +634,57 @@
     return /^[A-Z]{2}[A-Z0-9]{3,}$/.test(t) && t.length <= 40;
   }
 
-  function isCountryToken(t){
-    t = textValue(t).toUpperCase();
-    return /^[A-Z]{2}$/.test(t);
-  }
-
   function parseQuery(q){
     var rawTokens = String(q == null ? '' : q).trim().split(/\s+/).filter(Boolean);
     return rawTokens.map(function(raw){
       var t = textValue(raw);
       if(isLeiToken(t)) return { mode: 'lei', value: t.toUpperCase(), raw: raw };
       if(isRiadToken(t)) return { mode: 'riad', value: t.toUpperCase(), raw: raw };
-      if(isCountryToken(t)) return { mode: 'country', value: t.toUpperCase(), raw: raw };
       return { mode: 'text', value: normName(t), raw: raw };
     });
   }
 
-  function mapRecord(it){
-    var id = textValue(it.id || it.riad_code);
-    var riad = textValue(it.riad_code || it.id) || id;
-    var lei = textValue(it.lei).toUpperCase();
-    var name = textValue(it.name);
-    var country = textValue(it.country).toUpperCase();
-    var countrySource = textValue(it.country_source);
-    var city = textValue(it.city);
-    var postal = textValue(it.postal_code);
-    var address = textValue(it.address);
-    var box = textValue(it.box);
-
-    var categoryCode = textValue(it.category_code).toUpperCase() || 'UNKNOWN';
-    if(categoryCode !== 'S121' && categoryCode !== 'S122' && categoryCode !== 'S123') {
-      categoryCode = 'UNKNOWN';
+  function detectCategoryCode(it){
+    var candidates = [
+      textValue(it.category_code),
+      textValue(it.CATEGORY),
+      textValue(it.category),
+      textValue(it.category_source),
+      textValue(it.category_group)
+    ];
+    for(var i=0; i<candidates.length; i++){
+      var c = candidates[i].toUpperCase();
+      if(c === 'S121' || c === 'S122' || c === 'S123') return c;
+      if(c.indexOf('S121') !== -1) return 'S121';
+      if(c.indexOf('S122') !== -1) return 'S122';
+      if(c.indexOf('S123') !== -1) return 'S123';
     }
+    return 'UNKNOWN';
+  }
 
+  function mapRecord(it){
+    var riad = textValue(it.riad_code || it.RIAD_CODE || it.id);
+    var id = textValue(it.id) || riad;
+    var lei = textValue(it.lei || it.LEI).toUpperCase();
+    var name = textValue(it.name || it.NAME);
+    var country = textValue(it.country || it.country_code || it.COUNTRY_OF_REGISTRATION).toUpperCase();
+    var countrySource = textValue(it.country_source || it.country_original || it.COUNTRY_OF_REGISTRATION);
+    var city = textValue(it.city || it.CITY);
+    var postal = textValue(it.postal_code || it.POSTAL);
+    var address = textValue(it.address || it.ADDRESS);
+    var box = textValue(it.box || it.BOX);
+
+    var categoryCode = detectCategoryCode(it);
     var categoryLabel = textValue(it.category_label_ru) || CATEGORY_LABELS[categoryCode] || CATEGORY_LABELS.UNKNOWN;
     var categorySource = textValue(it.category_source);
     var categoryGroup = textValue(it.category_group);
 
-    var headRiad = textValue(it.head_of_group_riad_code);
-    var headName = textValue(it.head_of_group_name);
-    var headCountry = textValue(it.head_of_group_country).toUpperCase();
+    var headRiad = textValue(it.head_of_group_riad_code || it.HEAD_RIAD_CODE);
+    var headName = textValue(it.head_of_group_name || it.HEAD_NAME);
+    var headCountry = textValue(it.head_of_group_country || it.HEAD_COUNTRY_OF_REGISTRATION).toUpperCase();
     var headCountrySource = textValue(it.head_of_group_country_source);
-    var headLei = textValue(it.head_of_group_lei).toUpperCase();
-    var report = textValue(it.report);
+    var headLei = textValue(it.head_of_group_lei || it.HEAD_LEI).toUpperCase();
+    var report = textValue(it.report || it.REPORT);
 
     if(!id) id = riad;
 
@@ -708,10 +716,8 @@
   function recordBlob(r){
     var parts = [
       r.id, r.riad, r.lei, r.name,
-      r.country, r.countrySource,
       r.city, r.postal, r.address, r.box,
-      r.categoryCode, r.categoryLabel, r.categorySource, r.categoryGroup,
-      r.headRiad, r.headName, r.headCountry, r.headCountrySource, r.headLei,
+      r.headRiad, r.headName, r.headLei,
       r.report
     ];
     return normName(parts.join(' '));
@@ -760,8 +766,6 @@
     if(r.postal) place.push(r.postal);
     if(r.city) place.push(r.city);
     if(place.length) parts.push(place.join(' '));
-    var cd = countryDisplay(r);
-    if(cd && cd !== '—') parts.push(cd);
     return parts.filter(Boolean).join(', ');
   }
 
@@ -773,11 +777,6 @@
         if(String(r.lei || '').toUpperCase() !== p.value) return false;
       } else if(p.mode === 'riad'){
         if(String(r.riad || r.id || '').toUpperCase() !== p.value) return false;
-      } else if(p.mode === 'country'){
-        var ok = false;
-        if(String(r.country || '').toUpperCase() === p.value) ok = true;
-        if(String(r.countrySource || '').toUpperCase() === p.value) ok = true;
-        if(!ok) return false;
       } else {
         if(blob.indexOf(p.value) === -1) return false;
       }
@@ -793,6 +792,26 @@
     if(country === 'all') return true;
     if(country === '__unknown') return !r.country;
     return String(r.country || '').toUpperCase() === String(country).toUpperCase();
+  }
+
+  function buildCategoryOptions(){
+    var counts = {S121:0, S122:0, S123:0, UNKNOWN:0};
+    for(var i=0; i<DATA.length; i++){
+      counts[DATA[i].categoryCode] = (counts[DATA[i].categoryCode] || 0) + 1;
+    }
+
+    var html = [];
+    html.push('<option value="all">Все категории (' + fmt(DATA.length) + ')</option>');
+    html.push('<option value="S121">S121 — Центральные банки (' + fmt(counts.S121 || 0) + ')</option>');
+    html.push('<option value="S122">S122 — Депозитные корпорации (' + fmt(counts.S122 || 0) + ')</option>');
+    html.push('<option value="S123">S123 — Фонды денежного рынка (' + fmt(counts.S123 || 0) + ')</option>');
+    if((counts.UNKNOWN || 0) > 0){
+      html.push('<option value="UNKNOWN">Без категории (' + fmt(counts.UNKNOWN) + ')</option>');
+    } else {
+      html.push('<option value="UNKNOWN">Без категории (0)</option>');
+    }
+
+    els.fCategory.innerHTML = html.join('');
   }
 
   function buildCountryOptions(){
@@ -960,6 +979,7 @@
         DATA[i].blob = recordBlob(DATA[i]);
       }
 
+      buildCategoryOptions();
       buildCountryOptions();
       initFilters();
 
@@ -1099,13 +1119,11 @@
       msg = 'LEI ' + esc(parsed[0].value) + ' не найден в списке ЕЦБ на ' + esc(ACT_DATE) + '.';
     } else if(parsed.length === 1 && parsed[0].mode === 'riad'){
       msg = 'RIAD_CODE ' + esc(parsed[0].value) + ' не найден в списке ЕЦБ на ' + esc(ACT_DATE) + '.';
-    } else if(parsed.length === 1 && parsed[0].mode === 'country'){
-      msg = 'Страна ' + esc(parsed[0].value) + ' не найдена в текущей выборке на ' + esc(ACT_DATE) + '.';
     } else {
       msg = 'Учреждение не найдено в списке ЕЦБ на ' + esc(ACT_DATE) + '.';
     }
 
-    msg += '<br>Возможно, организация не входит в статистическую популяцию MFI, указан другой RIAD_CODE / LEI, страна записана иначе или текущие фильтры скрывают запись. Отсутствие записи не является оценкой статуса организации.';
+    msg += '<br>Возможно, организация не входит в текущую выборку, указан другой RIAD_CODE / LEI или фильтры страны и категории скрывают нужную запись. Страна и категория не ищутся текстом — используйте выпадающие списки.';
     return '<div class="noresult">' + msg + '</div>';
   }
 
@@ -1194,7 +1212,12 @@
   function detailRow(lbl, val, title, queryTokens, opts){
     if(!val && val !== 0) return '';
     opts = opts || {};
-    var valHtml = (typeof val === 'number') ? esc(String(val)) : highlight(val, queryTokens);
+    var valHtml;
+    if(opts.plain){
+      valHtml = esc(String(val));
+    } else {
+      valHtml = (typeof val === 'number') ? esc(String(val)) : highlight(val, queryTokens);
+    }
     if(opts.copy){
       valHtml = '<span class="copyable" data-copy="' + esc(opts.copy) + '" data-kind="' + esc(opts.kind || '') + '" title="Нажмите, чтобы скопировать">' + valHtml + '</span>';
     }
@@ -1215,7 +1238,7 @@
     }
     var hc = headCountryDisplay(r);
     if(hc){
-      rows.push('<div class="mini-row"><span class="lbl">Страна:</span><span class="val">' + highlight(hc, tokens) + '</span></div>');
+      rows.push('<div class="mini-row"><span class="lbl">Страна:</span><span class="val">' + esc(hc) + '</span></div>');
     }
     if(r.headLei){
       rows.push('<div class="mini-row"><span class="lbl">LEI:</span><span class="val">' + highlight(r.headLei, tokens) + '</span></div>');
@@ -1256,11 +1279,11 @@
     if(r.lei){
       details.push(detailRow('LEI:', r.lei, 'Legal Entity Identifier', queryTokens, { copy: r.lei, kind: 'lei' }));
     }
-    details.push(detailRow('Категория:', r.categoryCode + ' — ' + r.categoryLabel, 'Статистическая категория монетарного финансового учреждения', queryTokens));
+    details.push(detailRow('Категория:', r.categoryCode + ' — ' + r.categoryLabel, 'Статистическая категория монетарного финансового учреждения. Выбирается фильтром, не поиском.', queryTokens, { plain: true }));
     if(r.categorySource){
-      details.push(detailRow('Тип в источнике:', r.categorySource, 'Исходное значение категории из выгрузки ЕЦБ', queryTokens));
+      details.push(detailRow('Тип в источнике:', r.categorySource, 'Исходное значение категории из выгрузки ЕЦБ', queryTokens, { plain: true }));
     }
-    details.push(detailRow('Страна:', countryDisplay(r), 'Страна регистрации из выгрузки ЕЦБ', queryTokens, { copy: r.country || r.countrySource || '', kind: 'country' }));
+    details.push(detailRow('Страна:', countryDisplay(r), 'Страна регистрации из выгрузки ЕЦБ. Выбирается фильтром, не поиском.', queryTokens, { copy: r.country || r.countrySource || '', kind: 'country', plain: true }));
     if(r.city){
       details.push(detailRow('Город:', r.city, 'Город из выгрузки ЕЦБ', queryTokens));
     }
@@ -1282,8 +1305,8 @@
       row1 += '<span class="lei-badge" data-copy="' + esc(r.lei) + '" data-kind="lei" title="LEI учреждения. Нажмите, чтобы скопировать.">LEI ' + highlight(r.lei, queryTokens) + '</span>';
     }
 
-    row1 += '<span class="' + categoryBadgeClass(r) + '" title="Статистическая категория MFI">' + esc(categoryBadgeText(r)) + '</span>' +
-      '<span class="country-badge" title="Страна регистрации">🌍 ' + esc(countryDisplay(r)) + '</span>' +
+    row1 += '<span class="' + categoryBadgeClass(r) + '" title="Статистическая категория MFI. Фильтр, не поиск.">' + esc(categoryBadgeText(r)) + '</span>' +
+      '<span class="country-badge" title="Страна регистрации. Фильтр, не поиск.">🌍 ' + esc(countryDisplay(r)) + '</span>' +
       '<span class="type-badge" title="Монетарное финансовое учреждение ЕЦБ">🏦 MFI</span>' +
     '</div>';
 
