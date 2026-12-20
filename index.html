@@ -474,17 +474,13 @@
 
     <div class="links">
       <div>
-        <div class="row-label">Официальные источники ЕЦБ:</div>
+        <div class="row-label">Источник данных (машиночитаемый снимок):</div>
+        <a href="https://www.ecb.europa.eu/stats/financial_corporations/list_of_financial_institutions/html/daily_list-MID.en.html" target="_blank" rel="noopener">ECB — Monetary Financial Institutions (Download area)</a>
+      </div>
+      <div>
+        <div class="row-label">Первоисточники для сверки:</div>
         <a href="https://www.ecb.europa.eu/stats/financial_corporations/list_of_financial_institutions/html/index.en.html" target="_blank" rel="noopener">ECB — Lists of financial institutions</a> ·
-        <a href="https://www.ecb.europa.eu/stats/financial_corporations/list_of_financial_institutions/html/daily_list-MID.en.html" target="_blank" rel="noopener">ECB — MFI Download area</a>
-      </div>
-      <div>
-        <div class="row-label">Правовая база:</div>
-        Regulation (EU) 2021/379 (ECB/2021/2) — статистические требования по монетарным финансовым учреждениям.
-      </div>
-      <div>
-        <div class="row-label">О справочнике:</div>
-        <a href="https://github.com/prog815/ecb-mfi-registry#readme" target="_blank" rel="noopener" title="Исходный код и описание справочника (откроется текст README)">README репозитория</a>
+        <a href="https://github.com/prog815/ecb-mfi-registry#readme" target="_blank" rel="noopener" title="Описание справочника">О справочнике</a>
       </div>
       <div>
         <div class="row-label">Смежные справочники:</div>
@@ -509,7 +505,7 @@
     </div>
 
     <div class="disc">
-      <p>🏦 <b>Что показывает список.</b> Справочник отражает статистическую популяцию монетарных финансовых учреждений ЕЦБ: центральные банки (S121), депозитные корпорации кроме центральных банков (S122) и фонды денежного рынка (S123). Наличие записи не является надзорным, лицензионным или кредитным заключением об организации.</p>
+      <p>🏦 <b>Что показывает список.</b> Справочник отражает статистическую популяцию монетарных финансовых учреждений ЕЦБ: центральные банки (S121), депозитные корпорации кроме центральных банков (S122) и фонды денежного рынка (S123). Наличие записи не является надзорным, лицензионным или кредитным заключением об организации. Данные обновляются ежедневно.</p>
 
       <p>🎛 <b>Страна и категория — через фильтры.</b> Поля страны регистрации и статистической категории не участвуют в текстовом поиске, чтобы поиск не дублировал выпадающие списки. Если нужно отобрать учреждения по стране или категории, используйте соответствующие селекты.</p>
 
@@ -807,8 +803,6 @@
     html.push('<option value="S123">S123 — Фонды денежного рынка (' + fmt(counts.S123 || 0) + ')</option>');
     if((counts.UNKNOWN || 0) > 0){
       html.push('<option value="UNKNOWN">Без категории (' + fmt(counts.UNKNOWN) + ')</option>');
-    } else {
-      html.push('<option value="UNKNOWN">Без категории (0)</option>');
     }
 
     els.fCategory.innerHTML = html.join('');
@@ -1005,7 +999,7 @@
       stats += '. Данные актуальны на ' + ACT_DATE + '.';
 
       els.footstats.textContent = stats;
-      els.footdate.textContent = 'Снимок ЕЦБ: ' + ACT_DATE + '. Данные обновляются автоматически.';
+      els.footdate.textContent = 'Снимок ЕЦБ: ' + ACT_DATE + '. Обновление через централизованное хранилище хаба.';
 
       stopLoadingTicker();
       els.status.style.display = 'none';
