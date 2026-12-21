@@ -415,8 +415,8 @@
         <span>В закладки</span>
       </button>
     </div>
-    <p class="sub">Справочник списка монетарных финансовых учреждений ЕЦБ. Поиск по RIAD_CODE, LEI, названию, городу и адресу. Категорию и страну регистрации выбирайте фильтрами.</p>
-    <span class="scenario">🏦 Статистический список ЕЦБ: S121 / S122 / S123</span>
+    <p class="sub">Справочник по списку монетарных финансовых учреждений ЕЦБ. Поиск по коду RIAD, коду LEI, названию, городу и адресу. Страну и тип учреждения выбирайте фильтрами.</p>
+    <span class="scenario">🏦 Банки и фонды ЕС — данные ЕЦБ</span>
   </header>
 
   <noscript>
@@ -429,17 +429,17 @@
     <div class="searchbar">
       <input id="q" type="text" autocomplete="off" spellcheck="false"
              placeholder="RIAD_CODE, LEI, название, город или адрес..."
-             title="Точный поиск: RIAD_CODE — например DE05935; LEI — 20 символов; иначе — текстовый поиск по названию, адресу, городу, индексу, головной организации и отчётности. Страна и категория не ищутся текстом — используйте фильтры.">
+             title="Точный поиск: RIAD_CODE — например DE05935; LEI — 20 символов; иначе — текстовый поиск по названию, городу, адресу, индексу, головной организации и отчётности. Страна и категория выбираются фильтрами.">
     </div>
     <div class="search-hint">
-      <b>Страна и категория — фильтрами.</b> Текстовый поиск не использует поля выпадающих списков. Для отбора по стране регистрации и статистической категории используйте селекторы ниже.
+      <b>Страна и тип учреждения — фильтрами.</b> Текстовый поиск работает по названию, адресу, городу и головной организации. Чтобы отобрать записи по стране или типу — используйте селекторы ниже.
     </div>
 
     <div class="filters">
-      <select id="f-category" autocomplete="off" title="Фильтр по статистической категории MFI">
-        <option value="all">Все категории</option>
+      <select id="f-category" autocomplete="off" title="Фильтр по типу учреждения">
+        <option value="all">Все типы</option>
         <option value="S121">S121 — Центральные банки</option>
-        <option value="S122">S122 — Депозитные корпорации</option>
+        <option value="S122">S122 — Банки и депозитные организации</option>
         <option value="S123">S123 — Фонды денежного рынка</option>
         <option value="UNKNOWN">Без категории</option>
       </select>
@@ -505,13 +505,13 @@
     </div>
 
     <div class="disc">
-      <p>🏦 <b>Что показывает список.</b> Справочник отражает статистическую популяцию монетарных финансовых учреждений ЕЦБ: центральные банки (S121), депозитные корпорации кроме центральных банков (S122) и фонды денежного рынка (S123). Наличие записи не является надзорным, лицензионным или кредитным заключением об организации. Данные обновляются ежедневно.</p>
+      <p>🏦 <b>Что это за список.</b> Справочник показывает перечень монетарных финансовых учреждений ЕС из официальной выгрузки ЕЦБ: центральные банки, банки и депозитные организации, фонды денежного рынка. Запись подтверждает, что организация входит в этот перечень — но это не реестр лицензий и не оценка надёжности. Данные обновляются ежедневно.</p>
 
-      <p>🎛 <b>Страна и категория — через фильтры.</b> Поля страны регистрации и статистической категории не участвуют в текстовом поиске, чтобы поиск не дублировал выпадающие списки. Если нужно отобрать учреждения по стране или категории, используйте соответствующие селекты.</p>
+      <p>🎛 <b>Страна и тип — через фильтры.</b> Страна регистрации и тип учреждения выбираются выпадающими списками, а не текстовым поиском. Так удобнее отбирать, например, только немецкие банки или только фонды денежного рынка.</p>
 
-      <p>🧷 <b>Головная организация и отчётность.</b> Поля головной организации группы и отчётности приведены как есть из выгрузки ЕЦБ. Они описывают статистические связи и режим отчётности, а не оценку группы, надёжности или структуры собственности.</p>
+      <p>🧷 <b>Головная организация и отчётность.</b> Если в выгрузке ЕЦБ указана головная организация группы, она показана отдельным блоком — с названием, кодом, страной и LEI. Строка отчётности говорит, в каком режиме учреждение отчитывается перед ЕЦБ.</p>
 
-      <p>📅 <b>Обновление и контакты.</b> Данные берутся из ежедневного списка ЕЦБ; фактическая дата снимка указана внизу страницы. Сайты, телефоны и email в этой выгрузке не публикуются, поэтому справочник их не показывает и не выдумывает.</p>
+      <p>📅 <b>Обновление и контакты.</b> Данные берутся из ежедневного списка ЕЦБ; дата снимка указана внизу страницы. Сайтов, телефонов и email в этой выгрузке нет — справочник их не показывает и не выдумывает.</p>
     </div>
   </footer>
 </div>
@@ -540,14 +540,14 @@
 
   var CATEGORY_LABELS = {
     S121: 'Центральные банки',
-    S122: 'Депозитные корпорации, кроме центральных банков',
+    S122: 'Банки и депозитные организации',
     S123: 'Фонды денежного рынка',
-    UNKNOWN: 'Категория не определена'
+    UNKNOWN: 'Тип не указан'
   };
 
   var CATEGORY_SHORT = {
     S121: 'Центральный банк',
-    S122: 'Депозитная корпорация',
+    S122: 'Банк или депозитная организация',
     S123: 'Фонд денежного рынка',
     UNKNOWN: 'Без категории'
   };
@@ -624,10 +624,14 @@
     return /^[0-9A-Z]{20}$/.test(t);
   }
 
+  /* FIX v1.1: RIAD-режим только для токенов реальной формы кодов ЕЦБ:
+     две буквы страны + до 4 букв + минимум 4 цифры (DE05935, ES8843, IECBI00451092).
+     Слова без цифр (BERLIN, PRAHA, MADRID) уходят в текстовый поиск по городу/названию. */
   function isRiadToken(t){
     t = textValue(t).toUpperCase();
     if(isLeiToken(t)) return false;
-    return /^[A-Z]{2}[A-Z0-9]{3,}$/.test(t) && t.length <= 40;
+    if(t.length < 6 || t.length > 40) return false;
+    return /^[A-Z]{2}[A-Z]{0,4}\d{4,}$/.test(t);
   }
 
   function parseQuery(q){
@@ -797,9 +801,9 @@
     }
 
     var html = [];
-    html.push('<option value="all">Все категории (' + fmt(DATA.length) + ')</option>');
+    html.push('<option value="all">Все типы (' + fmt(DATA.length) + ')</option>');
     html.push('<option value="S121">S121 — Центральные банки (' + fmt(counts.S121 || 0) + ')</option>');
-    html.push('<option value="S122">S122 — Депозитные корпорации (' + fmt(counts.S122 || 0) + ')</option>');
+    html.push('<option value="S122">S122 — Банки и депозитные организации (' + fmt(counts.S122 || 0) + ')</option>');
     html.push('<option value="S123">S123 — Фонды денежного рынка (' + fmt(counts.S123 || 0) + ')</option>');
     if((counts.UNKNOWN || 0) > 0){
       html.push('<option value="UNKNOWN">Без категории (' + fmt(counts.UNKNOWN) + ')</option>');
@@ -989,7 +993,7 @@
 
       var stats = 'В списке ' + fmt(total) + ' ' + plural(total, 'запись', 'записи', 'записей') +
         ': центральные банки — ' + fmt(counts.S121 || 0) +
-        ', депозитные корпорации — ' + fmt(counts.S122 || 0) +
+        ', банки и депозитные организации — ' + fmt(counts.S122 || 0) +
         ', фонды денежного рынка — ' + fmt(counts.S123 || 0);
 
       if(counts.UNKNOWN){
@@ -1117,7 +1121,7 @@
       msg = 'Учреждение не найдено в списке ЕЦБ на ' + esc(ACT_DATE) + '.';
     }
 
-    msg += '<br>Возможно, организация не входит в текущую выборку, указан другой RIAD_CODE / LEI или фильтры страны и категории скрывают нужную запись. Страна и категория не ищутся текстом — используйте выпадающие списки.';
+    msg += '<br>Возможно, организация не входит в этот перечень, указан другой RIAD_CODE / LEI, или нужная запись скрыта текущими фильтрами.';
     return '<div class="noresult">' + msg + '</div>';
   }
 
@@ -1256,8 +1260,8 @@
       shareUrl
     ];
     if(r.lei) shareLines.push('LEI: ' + r.lei);
-    shareLines.push('Категория: ' + r.categoryCode + ' — ' + r.categoryLabel);
-    if(r.categorySource) shareLines.push('Тип в источнике: ' + r.categorySource);
+    shareLines.push('Тип: ' + r.categoryCode + ' — ' + r.categoryLabel);
+    if(r.categorySource) shareLines.push('В источнике: ' + r.categorySource);
     shareLines.push('Страна: ' + countryDisplay(r));
     if(r.city) shareLines.push('Город: ' + r.city);
     if(r.postal) shareLines.push('Индекс: ' + r.postal);
@@ -1271,25 +1275,25 @@
     var details = [];
     details.push(detailRow('RIAD_CODE:', r.riad, 'Идентификатор учреждения в системе RIAD ЕЦБ', queryTokens, { copy: r.riad, kind: 'riad' }));
     if(r.lei){
-      details.push(detailRow('LEI:', r.lei, 'Legal Entity Identifier', queryTokens, { copy: r.lei, kind: 'lei' }));
+      details.push(detailRow('LEI:', r.lei, 'Международный код юридического лица — Legal Entity Identifier', queryTokens, { copy: r.lei, kind: 'lei' }));
     }
-    details.push(detailRow('Категория:', r.categoryCode + ' — ' + r.categoryLabel, 'Статистическая категория монетарного финансового учреждения. Выбирается фильтром, не поиском.', queryTokens, { plain: true }));
+    details.push(detailRow('Тип:', r.categoryCode + ' — ' + r.categoryLabel, 'Тип учреждения по классификации ЕЦБ. Выбирается фильтром.', queryTokens, { plain: true }));
     if(r.categorySource){
-      details.push(detailRow('Тип в источнике:', r.categorySource, 'Исходное значение категории из выгрузки ЕЦБ', queryTokens, { plain: true }));
+      details.push(detailRow('В источнике:', r.categorySource, 'Как записано в выгрузке ЕЦБ', queryTokens, { plain: true }));
     }
-    details.push(detailRow('Страна:', countryDisplay(r), 'Страна регистрации из выгрузки ЕЦБ. Выбирается фильтром, не поиском.', queryTokens, { copy: r.country || r.countrySource || '', kind: 'country', plain: true }));
+    details.push(detailRow('Страна:', countryDisplay(r), 'Страна регистрации учреждения', queryTokens, { copy: r.country || r.countrySource || '', kind: 'country', plain: true }));
     if(r.city){
       details.push(detailRow('Город:', r.city, 'Город из выгрузки ЕЦБ', queryTokens));
     }
     if(r.postal){
-      details.push(detailRow('Индекс:', r.postal, 'Почтовый индекс из выгрузки ЕЦБ', queryTokens));
+      details.push(detailRow('Индекс:', r.postal, 'Почтовый индекс', queryTokens));
     }
     var addr = addressText(r);
     if(addr){
       details.push(detailRow('Адрес:', addr, 'Адресные поля из выгрузки ЕЦБ', queryTokens, { full: true }));
     }
     if(r.report){
-      details.push(detailRow('Отчётность:', r.report, 'Статистическая отчётность из выгрузки ЕЦБ', queryTokens, { full: true }));
+      details.push(detailRow('Отчётность:', r.report, 'В каком режиме учреждение отчитывается перед ЕЦБ', queryTokens, { full: true }));
     }
 
     var row1 = '<div class="row1">' +
@@ -1299,8 +1303,8 @@
       row1 += '<span class="lei-badge" data-copy="' + esc(r.lei) + '" data-kind="lei" title="LEI учреждения. Нажмите, чтобы скопировать.">LEI ' + highlight(r.lei, queryTokens) + '</span>';
     }
 
-    row1 += '<span class="' + categoryBadgeClass(r) + '" title="Статистическая категория MFI. Фильтр, не поиск.">' + esc(categoryBadgeText(r)) + '</span>' +
-      '<span class="country-badge" title="Страна регистрации. Фильтр, не поиск.">🌍 ' + esc(countryDisplay(r)) + '</span>' +
+    row1 += '<span class="' + categoryBadgeClass(r) + '" title="Тип учреждения">' + esc(categoryBadgeText(r)) + '</span>' +
+      '<span class="country-badge" title="Страна регистрации">🌍 ' + esc(countryDisplay(r)) + '</span>' +
       '<span class="type-badge" title="Монетарное финансовое учреждение ЕЦБ">🏦 MFI</span>' +
     '</div>';
 
